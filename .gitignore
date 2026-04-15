@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+
+# Virtual environment
+venv/
+env/
+.venv/
+
+# Flask / env files
+.env
+.flaskenv
+
+# Logs
+*.log
+
+# Database (if local sqlite)
+*.sqlite3
+*.db
+
+# Alembic migrations cache
+alembic/versions/__pycache__/
+
+# IDEs
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# pytest / cache
+.pytest_cache/
+.coverage
+
+# mypy
+.mypy_cache/
+
+# pip
+pip-log.txt
+pip-delete-this-directory.txt

@@ -1,0 +1,361 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Your LearnPath profile — manage your skills, view progress, and update your learning preferences." />
+  <title>My Profile — LearnPath</title>
+  <link rel="stylesheet" href="../static/css/style.css" />
+  <link rel="stylesheet" href="../static/css/courses.css" />
+</head>
+<body>
+ 
+  <div class="app-shell">
+ 
+    <!-- ── App Header ── -->
+    <header class="app-header" role="banner">
+      <a href="/dashboard" class="header-logo" aria-label="LearnPath dashboard">
+        <div class="header-logo-mark" aria-hidden="true">🎓</div>
+        LearnPath
+      </a>
+      <div class="header-search" role="search">
+        <span class="header-search-icon" aria-hidden="true">⌕</span>
+        <input type="search" placeholder="Search courses…" aria-label="Search courses" />
+      </div>
+      <div class="header-spacer"></div>
+      <div class="header-actions">
+        <button class="header-icon-btn" aria-label="Notifications">🔔</button>
+        <div class="header-avatar" aria-label="Your profile" aria-current="page">JS</div>
+      </div>
+    </header>
+ 
+    <!-- ── Sidebar ── -->
+    <nav class="app-sidebar" aria-label="Main navigation">
+      <div class="sidebar-nav">
+        <span class="sidebar-section-label">Menu</span>
+        <a href="/dashboard"       class="nav-link"><span class="nav-link-icon" aria-hidden="true">⊞</span> Dashboard</a>
+        <a href="/courses"         class="nav-link"><span class="nav-link-icon" aria-hidden="true">📚</span> Browse Courses</a>
+        <a href="/recommendations" class="nav-link"><span class="nav-link-icon" aria-hidden="true">✦</span> For You</a>
+        <span class="sidebar-section-label">Learning</span>
+        <a href="/my-courses"   class="nav-link"><span class="nav-link-icon" aria-hidden="true">▶</span> My Courses</a>
+        <a href="/progress"     class="nav-link"><span class="nav-link-icon" aria-hidden="true">◎</span> Progress</a>
+        <a href="/certificates" class="nav-link"><span class="nav-link-icon" aria-hidden="true">◈</span> Certificates</a>
+      </div>
+      <footer class="sidebar-footer">
+        <a href="/profile"     class="nav-link active" aria-current="page"><span class="nav-link-icon" aria-hidden="true">◉</span> Profile</a>
+        <a href="/settings"    class="nav-link"><span class="nav-link-icon" aria-hidden="true">⚙</span> Settings</a>
+        <a href="/auth/logout" class="nav-link"><span class="nav-link-icon" aria-hidden="true">→</span> Sign out</a>
+      </footer>
+    </nav>
+ 
+    <!-- ── Main Content ── -->
+    <main class="app-main fade-in" id="main-content">
+ 
+      <!-- Profile Header -->
+      <section aria-label="Profile overview" style="margin-bottom:28px;">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap;">
+          <div style="display:flex;align-items:center;gap:20px;">
+            <div class="avatar avatar-xl" aria-label="Profile initials: JS">JS</div>
+            <div>
+              <h1 class="page-title" style="margin-bottom:3px;">John Smith</h1>
+              <p style="font-size:14px;color:var(--clr-muted);margin-bottom:6px;">
+                Computer Science · Year 3 · University of Jordan
+              </p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;">
+                <span class="badge badge-purple">CS Student</span>
+                <span class="badge badge-teal">Active learner</span>
+                <span style="font-size:12px;color:var(--clr-muted);">Member since Jan 2024</span>
+              </div>
+            </div>
+          </div>
+          <button
+            class="btn btn-secondary"
+            id="btn-edit-profile"
+            onclick="toggleEdit()"
+            aria-expanded="false"
+            aria-controls="edit-profile-form"
+          >
+            ✎ Edit profile
+          </button>
+        </div>
+ 
+        <!-- Edit Profile Form (hidden by default) -->
+        <div id="edit-profile-form" style="display:none;margin-top:20px;" aria-label="Edit profile form">
+          <div class="card">
+            <h2 class="card-title" style="margin-bottom:16px;">Edit profile</h2>
+            <form action="/profile/update" method="POST" novalidate>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+                <div>
+                  <label for="edit-name" style="display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.3px;color:var(--clr-muted);margin-bottom:6px;">Full name</label>
+                  <input type="text" id="edit-name" name="name" value="John Smith" style="width:100%;background:var(--clr-panel);border:1px solid var(--clr-border);border-radius:var(--radius-md);padding:9px 12px;font-size:13px;color:var(--clr-text);outline:none;font-family:var(--font-ui);" />
+                </div>
+                <div>
+                  <label for="edit-phone" style="display:block;font-size:11px;text-transform:uppercase;letter-spacing:0.3px;color:var(--clr-muted);margin-bottom:6px;">Phone</label>
+                  <input type="tel" id="edit-phone" name="phone" value="+962 79 xxx xxxx" style="width:100%;background:var(--clr-panel);border:1px solid var(--clr-border);border-radius:var(--radius-md);padding:9px 12px;font-size:13px;color:var(--clr-text);outline:none;font-family:var(--font-ui);" />
+                </div>
+              </div>
+              <div style="display:flex;gap:10px;margin-top:14px;">
+                <button type="submit" class="btn btn-primary">Save changes</button>
+                <button type="button" class="btn btn-ghost" onclick="toggleEdit()">Cancel</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+ 
+      <!-- Stats Row -->
+      <div class="stats-grid" style="margin-bottom:28px;" role="list" aria-label="Learning statistics">
+        <div class="stat-card" role="listitem">
+          <div class="stat-label">Enrolled courses</div>
+          <div class="stat-value">7</div>
+          <div class="stat-delta">+2 this month</div>
+        </div>
+        <div class="stat-card" role="listitem">
+          <div class="stat-label">Completed</div>
+          <div class="stat-value">4</div>
+          <div class="stat-delta">57% completion rate</div>
+        </div>
+        <div class="stat-card" role="listitem">
+          <div class="stat-label">Hours learned</div>
+          <div class="stat-value">86</div>
+          <div class="stat-delta">+12h this week</div>
+        </div>
+        <div class="stat-card" role="listitem">
+          <div class="stat-label">Skills tracked</div>
+          <div class="stat-value">12</div>
+          <div class="stat-delta">3 improving</div>
+        </div>
+      </div>
+ 
+      <!-- Two Column Layout -->
+      <div style="display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:start;">
+ 
+        <!-- ── Left: Skills ── -->
+        <section aria-label="Your skills and proficiency">
+ 
+          <!-- Tabs -->
+          <nav class="tabs" aria-label="Profile sections">
+            <a href="#skills"   class="tab-item active" aria-current="true">Skills</a>
+            <a href="#courses"  class="tab-item">My Courses</a>
+            <a href="#certs"    class="tab-item">Certificates</a>
+          </nav>
+ 
+          <!-- Skills Section -->
+          <section id="skills" aria-label="Skill proficiency list">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+              <div>
+                <h2 style="font-size:15px;font-weight:500;color:var(--clr-text);margin-bottom:3px;">Skills & proficiency</h2>
+                <p style="font-size:12px;color:var(--clr-muted);">12 skills tracked across 4 categories</p>
+              </div>
+              <button class="btn btn-secondary btn-sm" onclick="openAddSkill()" aria-label="Add a new skill">
+                + Add skill
+              </button>
+            </div>
+ 
+            <div class="card">
+              <h3 style="font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:0.5px;color:var(--clr-subtle);margin-bottom:12px;">
+                Programming languages
+              </h3>
+ 
+              <ul class="skill-list" aria-label="Programming language skills">
+                <li class="skill-list-item">
+                  <span class="skill-name">Python</span>
+                  <div class="skill-prof-bar" aria-hidden="true">
+                    <div class="skill-prof-fill" style="width:80%"></div>
+                  </div>
+                  <span class="skill-prof-label">Advanced</span>
+                </li>
+                <li class="skill-list-item">
+                  <span class="skill-name">JavaScript</span>
+                  <div class="skill-prof-bar" aria-hidden="true">
+                    <div class="skill-prof-fill" style="width:60%"></div>
+                  </div>
+                  <span class="skill-prof-label">Intermediate</span>
+                </li>
+                <li class="skill-list-item">
+                  <span class="skill-name">Java</span>
+                  <div class="skill-prof-bar" aria-hidden="true">
+                    <div class="skill-prof-fill" style="width:40%"></div>
+                  </div>
+                  <span class="skill-prof-label">Beginner</span>
+                </li>
+                <li class="skill-list-item">
+                  <span class="skill-name">C++</span>
+                  <div class="skill-prof-bar" aria-hidden="true">
+                    <div class="skill-prof-fill" style="width:35%"></div>
+                  </div>
+                  <span class="skill-prof-label">Beginner</span>
+                </li>
+              </ul>
+ 
+              <h3 style="font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:0.5px;color:var(--clr-subtle);margin:20px 0 12px;">
+                Data & AI
+              </h3>
+ 
+              <ul class="skill-list" aria-label="Data and AI skills">
+                <li class="skill-list-item">
+                  <span class="skill-name">SQL</span>
+                  <div class="skill-prof-bar" aria-hidden="true">
+                    <div class="skill-prof-fill" style="width:65%"></div>
+                  </div>
+ 
+                  <span class="skill-prof-label">Intermediate</span>
+                </li>
+                <li class="skill-list-item">
+                  <span class="skill-name">Data Analysis</span>
+                  <div class="skill-prof-bar" aria-hidden="true">
+                    <div class="skill-prof-fill" style="width:55%"></div>
+                  </div>
+                  <span class="skill-prof-label">Intermediate</span>
+                </li>
+                <li class="skill-list-item">
+                  <span class="skill-name">Machine Learning</span>
+                  <div class="skill-prof-bar" aria-hidden="true">
+                    <div class="skill-prof-fill" style="width:25%"></div>
+                  </div>
+                  <span class="skill-prof-label">Beginner</span>
+                </li>
+                <li class="skill-list-item">
+                  <span class="skill-name">Statistics</span>
+                  <div class="skill-prof-bar" aria-hidden="true">
+                    <div class="skill-prof-fill" style="width:50%"></div>
+                  </div>
+                  <span class="skill-prof-label">Intermediate</span>
+                </li>
+              </ul>
+ 
+              <h3 style="font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:0.5px;color:var(--clr-subtle);margin:20px 0 12px;">
+                Web development
+              </h3>
+ 
+              <ul class="skill-list" aria-label="Web development skills">
+                <li class="skill-list-item">
+                  <span class="skill-name">HTML / CSS</span>
+                  <div class="skill-prof-bar" aria-hidden="true">
+                    <div class="skill-prof-fill" style="width:70%"></div>
+                  </div>
+                  <span class="skill-prof-label">Intermediate</span>
+                </li>
+                <li class="skill-list-item">
+                  <span class="skill-name">React</span>
+                  <div class="skill-prof-bar" aria-hidden="true">
+                    <div class="skill-prof-fill" style="width:30%"></div>
+                  </div>
+                  <span class="skill-prof-label">Beginner</span>
+                </li>
+                <li class="skill-list-item">
+                  <span class="skill-name">Git</span>
+                  <div class="skill-prof-bar" aria-hidden="true">
+                    <div class="skill-prof-fill" style="width:60%"></div>
+                  </div>
+                  <span class="skill-prof-label">Intermediate</span>
+                </li>
+              </ul>
+ 
+            </div><!-- /.card -->
+          </section>
+ 
+        </section><!-- /skills column -->
+ 
+        <!-- ── Right: Info & Activity ── -->
+        <aside aria-label="Profile details and activity">
+ 
+          <!-- Account info -->
+          <section class="card" style="margin-bottom:16px;" aria-label="Account information">
+            <h2 class="card-title" style="margin-bottom:14px;">Account info</h2>
+            <dl style="display:flex;flex-direction:column;gap:0;font-size:13px;">
+              <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--clr-border);">
+                <dt style="color:var(--clr-muted);">Username</dt>
+                <dd style="color:var(--clr-text);">@jsmith</dd>
+              </div>
+              <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--clr-border);">
+                <dt style="color:var(--clr-muted);">Email</dt>
+                <dd style="color:var(--clr-text);">j.smith@uni.edu</dd>
+              </div>
+              <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--clr-border);">
+                <dt style="color:var(--clr-muted);">Major</dt>
+                <dd style="color:var(--clr-text);">Computer Science</dd>
+              </div>
+              <div style="display:flex;justify-content:space-between;padding:8px 0;">
+                <dt style="color:var(--clr-muted);">Year</dt>
+                <dd style="color:var(--clr-text);">Year 3</dd>
+              </div>
+            </dl>
+          </section>
+ 
+          <!-- Recent Activity -->
+          <section class="card" aria-label="Recent learning activity">
+            <h2 class="card-title" style="margin-bottom:14px;">Recent activity</h2>
+            <ul style="display:flex;flex-direction:column;gap:12px;font-size:13px;" aria-label="Activity log">
+              <li style="display:flex;gap:10px;align-items:flex-start;">
+                <span style="font-size:16px;flex-shrink:0;" aria-hidden="true">✓</span>
+                <div>
+                  <div style="color:var(--clr-text);">Completed SQL & Databases</div>
+                  <div style="font-size:11px;color:var(--clr-muted);">2 days ago</div>
+                </div>
+              </li>
+              <li style="display:flex;gap:10px;align-items:flex-start;">
+                <span style="font-size:16px;flex-shrink:0;" aria-hidden="true">▶</span>
+                <div>
+                  <div style="color:var(--clr-text);">Started ML Fundamentals</div>
+                  <div style="font-size:11px;color:var(--clr-muted);">4 days ago</div>
+                </div>
+              </li>
+              <li style="display:flex;gap:10px;align-items:flex-start;">
+                <span style="font-size:16px;flex-shrink:0;" aria-hidden="true">◈</span>
+                <div>
+                  <div style="color:var(--clr-text);">Earned Python Basics certificate</div>
+                  <div style="font-size:11px;color:var(--clr-muted);">1 week ago</div>
+                </div>
+              </li>
+              <li style="display:flex;gap:10px;align-items:flex-start;">
+                <span style="font-size:16px;flex-shrink:0;" aria-hidden="true">✦</span>
+                <div>
+                  <div style="color:var(--clr-text);">Added skill: Data Analysis</div>
+                  <div style="font-size:11px;color:var(--clr-muted);">2 weeks ago</div>
+                </div>
+              </li>
+            </ul>
+          </section>
+ 
+        </aside>
+ 
+      </div><!-- /two-col -->
+ 
+    </main>
+ 
+  </div><!-- /.app-shell -->
+ 
+  <script>
+    function toggleEdit() {
+      const form = document.getElementById('edit-profile-form');
+      const btn  = document.getElementById('btn-edit-profile');
+      const open = form.style.display === 'none';
+      form.style.display = open ? 'block' : 'none';
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? '✕ Cancel edit' : '✎ Edit profile';
+    }
+ 
+    function openAddSkill() {
+      const name = prompt('Enter a skill name to add:');
+      if (name && name.trim()) {
+        alert('Skill "' + name.trim() + '" added! (Connect to your backend to persist this.)');
+      }
+    }
+ 
+    // Tab switching
+    document.querySelectorAll('.tab-item').forEach(tab => {
+      tab.addEventListener('click', function(e) {
+        document.querySelectorAll('.tab-item').forEach(t => {
+          t.classList.remove('active');
+          t.removeAttribute('aria-current');
+        });
+        this.classList.add('active');
+        this.setAttribute('aria-current', 'true');
+      });
+    });
+  </script>
+ 
+</body>
+</html>
+ 

@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Create your free LearnPath account and start learning with personalized course recommendations." />
+  <title>Create Account — LearnPath</title>
+  <link rel="stylesheet" href="../static/css/auth.css" />
+</head>
+<body>
+ 
+  <div class="auth-wrapper">
+ 
+    <!-- ── Brand Panel ── -->
+    <aside class="auth-brand" aria-label="LearnPath branding">
+      <a href="/" class="brand-logo" aria-label="LearnPath home">
+        <div class="brand-logo-mark" aria-hidden="true">🎓</div>
+        LearnPath
+      </a>
+ 
+      <div class="brand-tagline">
+        <h2>Your skills,<br /><span>your path.</span></h2>
+        <p>
+          Tell us who you are and what you already know — we'll build
+          a personalized curriculum around you.
+        </p>
+      </div>
+ 
+      <div class="brand-stats" role="list" aria-label="Platform statistics">
+        <div role="listitem">
+          <div class="brand-stat-num">50+</div>
+          <div class="brand-stat-label">Skill areas</div>
+        </div>
+        <div role="listitem">
+          <div class="brand-stat-num">2 min</div>
+          <div class="brand-stat-label">Setup time</div>
+        </div>
+        <div role="listitem">
+          <div class="brand-stat-num">Free</div>
+          <div class="brand-stat-label">Forever plan</div>
+        </div>
+      </div>
+    </aside>
+ 
+    <!-- ── Form Panel ── -->
+    <main class="auth-form-panel">
+      <div class="auth-card">
+ 
+        <header class="auth-card-header">
+          <h1>Create your account</h1>
+          <p>Set up your profile in under 2 minutes</p>
+        </header>
+ 
+        <!-- Step Indicator -->
+        <nav class="step-indicator" aria-label="Registration steps">
+          <div class="step-dot active" id="step-dot-1" aria-label="Step 1: Account details (current)">1</div>
+          <div class="step-line"      id="step-line-1"></div>
+          <div class="step-dot"       id="step-dot-2" aria-label="Step 2: Your skills">2</div>
+        </nav>
+ 
+        <form action="/auth/register" method="POST" novalidate aria-label="Registration form" id="register-form">
+          <!-- CSRF token placeholder -->
+          <!-- <input type="hidden" name="csrf_token" value="{{ csrf_token }}" /> -->
+ 
+          <!-- ── Step 1: Account Details ── -->
+          <section id="step-1" aria-label="Step 1: Account details">
+ 
+            <div class="form-row">
+              <div class="form-group">
+                <label for="username">Username</label>
+                <input
+                  type="text"
+                  id="username"
+                  name="username"
+                  placeholder="jsmith"
+                  autocomplete="username"
+                  required
+                  aria-required="true"
+                  minlength="3"
+                  maxlength="30"
+                  pattern="[a-zA-Z0-9_]+"
+                />
+                <span class="field-hint">Letters, numbers, underscores only</span>
+              </div>
+ 
+              <div class="form-group">
+                <label for="age">Age</label>
+                <input
+                  type="number"
+                  id="age"
+                  name="age"
+                  placeholder="21"
+                  min="13"
+                  max="120"
+                  required
+                  aria-required="true"
+                />
+              </div>
+            </div>
+ 
+            <div class="form-group">
+              <label for="email">Email address</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="you@university.edu"
+                autocomplete="email"
+                required
+                aria-required="true"
+              />
+            </div>
+ 
+            <div class="form-row">
+              <div class="form-group">
+                <label for="password">Password</label>
+                <input
+                  type="password"
+                  id="password"
+                  name="password"
+                  placeholder="Create a password"
+                  autocomplete="new-password"
+                  required
+                  aria-required="true"
+                  minlength="8"
+                  aria-describedby="password-strength-label"
+                  oninput="updateStrength(this.value)"
+                />
+                <div class="password-strength" id="password-strength" aria-live="polite">
+                  <div class="strength-bars">
+                    <div class="strength-bar" id="sb1"></div>
+                    <div class="strength-bar" id="sb2"></div>
+                    <div class="strength-bar" id="sb3"></div>
+                    <div class="strength-bar" id="sb4"></div>
+                  </div>
+                  <span class="strength-label" id="password-strength-label">Minimum 8 characters</span>
+                </div>
+              </div>
+ 
+              <div class="form-group">
+                <label for="phone">Phone number</label>
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  placeholder="+962 7x xxx xxxx"
+                  autocomplete="tel"
+                />
+                <span class="field-hint">Optional</span>
+              </div>
+            </div>
+ 
+            <div class="form-group">
+              <label for="major">Academic major</label>
+              <select id="major" name="major" required aria-required="true">
+                <option value="" disabled selected>Select your major</option>
+                <optgroup label="Engineering & Technology">
+                  <option value="cs">Computer Science</option>
+                  <option value="se">Software Engineering</option>
+                  <option value="ce">Computer Engineering</option>
+                  <option value="ee">Electrical Engineering</option>
+                  <option value="ds">Data Science</option>
+                  <option value="ai">Artificial Intelligence</option>
+                  <option value="is">Information Systems</option>
+                  <option value="cyber">Cybersecurity</option>
+                </optgroup>
+                <optgroup label="Sciences">
+                  <option value="math">Mathematics</option>
+                  <option value="stats">Statistics</option>
+                  <option value="physics">Physics</option>
+                </optgroup>
+                <optgroup label="Business">
+                  <option value="biz">Business Administration</option>
+                  <option value="fin">Finance</option>
+                  <option value="mktg">Marketing</option>
+                </optgroup>
+                <option value="other">Other</option>
+              </select>
+            </div>
+ 
+            <button type="button" class="btn btn-primary btn-block" id="btn-next" onclick="goToStep2()">
+              Continue to skills →
+            </button>
+ 
+          </section>
+ 
+          <!-- ── Step 2: Skill Selection ── -->
+          <section id="step-2" style="display:none;" aria-label="Step 2: Select your skills">
+ 
+            <p style="font-size:13px;color:var(--clr-muted);margin-bottom:18px;line-height:1.6">
+              Select the skills you already have. We'll use these to personalize
+              your recommendations and skip content you already know.
+            </p>
+ 
+            <span class="skill-selector-label">Programming languages</span>
+            <div class="skill-chips" role="group" aria-label="Programming languages">
+              <div class="skill-chip" onclick="toggleSkill(this)" data-skill="python"     tabindex="0">Python</div>
+              <div class="skill-chip" onclick="toggleSkill(this)" data-skill="javascript"  tabindex="0">JavaScript</div>
+              <div class="skill-chip" onclick="toggleSkill(this)" data-skill="java"        tabindex="0">Java</div>
+              <div class="skill-chip" onclick="toggleSkill(this)" data-skill="cpp"         tabindex="0">C++</div>
+              <div class="skill-chip" onclick="toggleSkill(this)" data-skill="csharp"      tabindex="0">C#</div>
+              <div class="skill-chip" onclick="toggleSkill(this)" data-skill="typescript"  tabindex="0">TypeScript</div>
+              <div class="skill-chip" onclick="toggleSkill(this)" data-skill="r"           tabindex="0">R</div>
+              <div class="skill-chip" onclick="toggleSkill(this)" data-skill="kotlin"      tabindex="0">Kotlin</div>
+            </div>
+ 
+            <span class="skill-selector-label" style="margin-top:16px;">Web & Frameworks</span>
+            <div class="skill-chips" role="group" aria-label="Web and frameworks">
+              <div class="skill-chip" onclick="toggleSkill(this)" data-skill="react"       tabindex="0">React</div>
+              <div class="skill-chip" onclick="toggleSkill(this)" data-skill="vue"         tabindex="0">Vue.js</div>
+              <div class="skill-chip" onclick="toggleSkill(this)" data-skill="django"      tabindex="0">Django</div>
+              <div class="skill-chip" onclick="toggleSkill(this)" data-skill="nodejs"      tabindex="0">Node.js</div>
+              <div class="skill-chip" onclick="toggleSkill(this)" data-skill="html_css"    tabindex="0">HTML/CSS</div>
+            </div>
+ 
+            <span class="skill-selector-label" style="margin-top:16px;">Data & AI</span>
+            <div class="skill-chips" role="group" aria-label="Data and AI skills">
+              <div class="skill-chip" onclick="toggleSkill(this)" data-skill="sql"         tabindex="0">SQL</div>
+              <div class="skill-chip" onclick="toggleSkill(this)" data-skill="ml"          tabindex="0">Machine Learning</div>
+              <div class="skill-chip" onclick="toggleSkill(this)" data-skill="data_analysis" tabindex="0">Data Analysis</div>
+              <div class="skill-chip" onclick="toggleSkill(this)" data-skill="stats"       tabindex="0">Statistics</div>
+              <div class="skill-chip" onclick="toggleSkill(this)" data-skill="tensorflow"  tabindex="0">TensorFlow</div>
+            </div>
+ 
+            <span class="skill-selector-label" style="margin-top:16px;">Other skills</span>
+            <div class="skill-chips" role="group" aria-label="Other skills">
+              <div class="skill-chip" onclick="toggleSkill(this)" data-skill="git"         tabindex="0">Git</div>
+              <div class="skill-chip" onclick="toggleSkill(this)" data-skill="linux"       tabindex="0">Linux</div>
+              <div class="skill-chip" onclick="toggleSkill(this)" data-skill="uiux"        tabindex="0">UI/UX Design</div>
+              <div class="skill-chip" onclick="toggleSkill(this)" data-skill="agile"       tabindex="0">Agile</div>
+            </div>
+ 
+            <!-- Hidden inputs for selected skills, populated by JS -->
+            <input type="hidden" name="skills" id="skills-input" />
+ 
+            <div class="checkbox-group" style="margin-top:20px;">
+              <input type="checkbox" id="terms" name="terms" required aria-required="true" />
+              <label for="terms">
+                I agree to the <a href="/terms" class="auth-link">Terms of Service</a>
+                and <a href="/privacy" class="auth-link">Privacy Policy</a>
+              </label>
+            </div>
+ 
+            <button type="submit" class="btn btn-primary btn-block" id="btn-submit">
+              Create account
+            </button>
+ 
+            <button type="button" class="btn btn-ghost btn-block" style="margin-top:10px" onclick="goToStep1()">
+              ← Back
+            </button>
+ 
+          </section>
+ 
+        </form>
+ 
+        <p class="auth-switch">
+          Already have an account? <a href="/auth/login">Sign in</a>
+        </p>
+ 
+      </div>
+    </main>
+ 
+  </div><!-- /.auth-wrapper -->
+ 
+  <script>
+    // ── Step navigation ──
+    function goToStep2() {
+      if (!validateStep1()) return;
+      document.getElementById('step-1').style.display = 'none';
+      document.getElementById('step-2').style.display = 'block';
+      document.getElementById('step-dot-1').classList.remove('active');
+      document.getElementById('step-dot-1').classList.add('done');
+      document.getElementById('step-dot-1').textContent = '✓';
+      document.getElementById('step-line-1').classList.add('done');
+      document.getElementById('step-dot-2').classList.add('active');
+    }
+ 
+    function goToStep1() {
+      document.getElementById('step-2').style.display = 'none';
+      document.getElementById('step-1').style.display = 'block';
+      document.getElementById('step-dot-1').classList.remove('done');
+      document.getElementById('step-dot-1').classList.add('active');
+      document.getElementById('step-dot-1').textContent = '1';
+      document.getElementById('step-line-1').classList.remove('done');
+      document.getElementById('step-dot-2').classList.remove('active');
+    }
+ 
+    // ── Step 1 validation ──
+    function validateStep1() {
+      const username = document.getElementById('username').value.trim();
+      const email    = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const major    = document.getElementById('major').value;
+      const age      = parseInt(document.getElementById('age').value);
+ 
+      if (!username || username.length < 3) {
+        alert('Please enter a username of at least 3 characters.');
+        return false;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        alert('Please enter a valid email address.');
+        return false;
+      }
+ 
+      if (password.length < 8) {
+        alert('Password must be at least 8 characters.');
+        return false;
+      }
+      if (!major) {
+        alert('Please select your major.');
+        return false;
+      }
+      if (isNaN(age) || age < 13) {
+        alert('Please enter a valid age (13+).');
+        return false;
+      }
+      return true;
+    }
+ 
+    // ── Skill toggle ──
+    const selectedSkills = new Set();
+ 
+    function toggleSkill(el) {
+      const skill = el.dataset.skill;
+      if (selectedSkills.has(skill)) {
+        selectedSkills.delete(skill);
+        el.classList.remove('selected');
+        el.setAttribute('aria-pressed', 'false');
+      } else {
+        selectedSkills.add(skill);
+        el.classList.add('selected');
+        el.setAttribute('aria-pressed', 'true');
+      }
+      document.getElementById('skills-input').value = Array.from(selectedSkills).join(',');
+    }
+ 
+    // Keyboard accessibility for skill chips
+    document.querySelectorAll('.skill-chip').forEach(chip => {
+      chip.setAttribute('role', 'button');
+      chip.setAttribute('aria-pressed', 'false');
+      chip.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleSkill(chip); }
+      });
+    });
+ 
+    // ── Password strength ──
+    function updateStrength(val) {
+      const bars  = [1,2,3,4].map(i => document.getElementById('sb' + i));
+      const label = document.getElementById('password-strength-label');
+      const classes = ['filled-weak','filled-medium','filled-strong'];
+      let score = 0;
+      if (val.length >= 8) score++;
+      if (/[A-Z]/.test(val)) score++;
+      if (/[0-9]/.test(val)) score++;
+      if (/[^A-Za-z0-9]/.test(val)) score++;
+ 
+      bars.forEach((b, i) => {
+        b.className = 'strength-bar';
+        if (i < score) {
+          b.classList.add(score <= 1 ? 'filled-weak' : score === 2 ? 'filled-medium' : 'filled-strong');
+        }
+      });
+ 
+      const labels = ['Too short', 'Weak', 'Fair', 'Good', 'Strong'];
+      label.textContent = val.length === 0 ? 'Minimum 8 characters' : labels[score];
+    }
+  </script>
+ 
+</body>
+</html>
+ 

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Browse all available courses on LearnPath. Filter by level, category, and skill." />
+  <title>Browse Courses — LearnPath</title>
+  <link rel="stylesheet" href="../static/css/style.css" />
+  <link rel="stylesheet" href="../static/css/courses.css" />
+</head>
+<body>
+ 
+  <div class="app-shell">
+ 
+    <!-- ── App Header ── -->
+    <header class="app-header" role="banner">
+      <a href="/dashboard" class="header-logo" aria-label="LearnPath dashboard">
+        <div class="header-logo-mark" aria-hidden="true">🎓</div>
+        LearnPath
+      </a>
+ 
+      <div class="header-search" role="search">
+        <span class="header-search-icon" aria-hidden="true">⌕</span>
+        <input
+          type="search"
+          placeholder="Search courses, topics, instructors…"
+          aria-label="Search courses"
+          id="global-search"
+          autocomplete="off"
+        />
+      </div>
+ 
+      <div class="header-spacer"></div>
+ 
+      <div class="header-actions">
+        <button class="header-icon-btn" aria-label="Notifications" title="Notifications">
+          🔔
+        </button>
+        <a href="/profile" class="header-avatar" aria-label="Your profile">JS</a>
+      </div>
+    </header>
+ 
+    <!-- ── Sidebar ── -->
+    <nav class="app-sidebar" aria-label="Main navigation">
+      <div class="sidebar-nav">
+        <span class="sidebar-section-label">Menu</span>
+ 
+        <a href="/dashboard"       class="nav-link" aria-label="Dashboard">
+          <span class="nav-link-icon" aria-hidden="true">⊞</span> Dashboard
+        </a>
+        <a href="/courses"         class="nav-link active" aria-current="page" aria-label="Browse courses">
+          <span class="nav-link-icon" aria-hidden="true">📚</span> Browse Courses
+        </a>
+        <a href="/recommendations" class="nav-link" aria-label="Recommendations">
+          <span class="nav-link-icon" aria-hidden="true">✦</span> For You
+          <span class="nav-link-badge">4</span>
+        </a>
+ 
+        <span class="sidebar-section-label">Learning</span>
+        <a href="/my-courses"      class="nav-link" aria-label="My courses">
+          <span class="nav-link-icon" aria-hidden="true">▶</span> My Courses
+        </a>
+        <a href="/progress"        class="nav-link" aria-label="My progress">
+          <span class="nav-link-icon" aria-hidden="true">◎</span> Progress
+        </a>
+        <a href="/certificates"    class="nav-link" aria-label="Certificates">
+          <span class="nav-link-icon" aria-hidden="true">◈</span> Certificates
+        </a>
+      </div>
+ 
+      <footer class="sidebar-footer">
+        <a href="/profile"   class="nav-link" aria-label="Your profile">
+          <span class="nav-link-icon" aria-hidden="true">◉</span> Profile
+        </a>
+        <a href="/settings"  class="nav-link" aria-label="Settings">
+          <span class="nav-link-icon" aria-hidden="true">⚙</span> Settings
+        </a>
+        <a href="/auth/logout" class="nav-link" aria-label="Sign out">
+          <span class="nav-link-icon" aria-hidden="true">→</span> Sign out
+        </a>
+      </footer>
+    </nav>
+ 
+    <!-- ── Main Content ── -->
+    <main class="app-main fade-in" id="main-content">
+ 
+      <!-- Page Header -->
+      <div class="page-header page-header-row">
+        <div>
+          <h1 class="page-title">Browse Courses</h1>
+          <p class="page-subtitle">Explore 340+ courses across all subjects</p>
+        </div>
+        <a href="/recommendations" class="btn btn-primary">
+          ✦ View recommendations
+        </a>
+      </div>
+ 
+      <!-- Toolbar: Search + Filters -->
+      <section aria-label="Course filters">
+        <div class="courses-toolbar">
+          <div class="filter-group" role="group" aria-label="Difficulty level filter">
+            <button class="filter-chip active" onclick="setFilter(this, 'level', 'all')"   aria-pressed="true">All levels</button>
+            <button class="filter-chip"        onclick="setFilter(this, 'level', 'beginner')" aria-pressed="false">Beginner</button>
+            <button class="filter-chip"        onclick="setFilter(this, 'level', 'intermediate')" aria-pressed="false">Intermediate</button>
+            <button class="filter-chip"        onclick="setFilter(this, 'level', 'advanced')" aria-pressed="false">Advanced</button>
+          </div>
+ 
+          <div class="filter-group" role="group" aria-label="Category filter">
+            <button class="filter-chip" onclick="setFilter(this, 'cat', 'web')"  aria-pressed="false">Web Dev</button>
+            <button class="filter-chip" onclick="setFilter(this, 'cat', 'data')" aria-pressed="false">Data Science</button>
+            <button class="filter-chip" onclick="setFilter(this, 'cat', 'ai')"   aria-pressed="false">AI / ML</button>
+            <button class="filter-chip" onclick="setFilter(this, 'cat', 'sec')"  aria-pressed="false">Security</button>
+          </div>
+ 
+          <div class="filter-group" role="group" aria-label="Availability filter">
+            <button class="filter-chip" onclick="setFilter(this, 'price', 'free')" aria-pressed="false">Free</button>
+            <button class="filter-chip" onclick="setFilter(this, 'match', 'skill-match')" aria-pressed="false">Skill match</button>
+          </div>
+ 
+          <span class="results-count" id="results-count" aria-live="polite">142 courses</span>
+        </div>
+      </section>
+ 
+      <!-- Course Grid -->
+      <section aria-label="Course listings">
+        <div class="courses-grid" id="courses-grid">
+ 
+          <!-- Course Card 1 -->
+          <article class="course-card" data-level="beginner" data-category="data" data-match="true">
+            <a href="/courses/python-data-science" aria-label="Python for Data Science - Beginner course by Dr. Ahmad Karimi">
+              <div class="course-card-thumb thumb-blue">
+                <span class="course-thumb-icon" aria-hidden="true">🐍</span>
+                <div class="course-card-thumb-overlay"></div>
+                <span class="course-card-thumb-badge">
+                  <span class="badge badge-green">Beginner</span>
+                </span>
+              </div>
+            </a>
+            <div class="course-card-body">
+              <div class="course-card-category">Data Science</div>
+              <h2 class="course-card-title">Python for Data Science</h2>
+              <p class="course-card-instructor">Dr. Ahmad Karimi · 24 hours · 10 modules</p>
+              <div class="course-card-meta">
+                <span class="course-rating" aria-label="Rating: 4.8 out of 5">★ 4.8</span>
+                <span class="course-rating-count">(1.4k)</span>
+                <span class="course-meta-dot" aria-hidden="true"></span>
+                <span>3,200 enrolled</span>
+              </div>
+            </div>
+          </article>
+ 
+          <!-- Course Card 2 -->
+          <article class="course-card" data-level="intermediate" data-category="web">
+            <a href="/courses/react-typescript" aria-label="React and TypeScript - Intermediate course by Sara Lee">
+              <div class="course-card-thumb thumb-purple">
+                <span class="course-thumb-icon" aria-hidden="true">⚛️</span>
+                <div class="course-card-thumb-overlay"></div>
+                <span class="course-card-thumb-badge">
+                  <span class="badge badge-amber">Intermediate</span>
+                </span>
+              </div>
+            </a>
+            <div class="course-card-body">
+              <div class="course-card-category">Web Development</div>
+              <h2 class="course-card-title">React & TypeScript Mastery</h2>
+              <p class="course-card-instructor">Sara Lee · 18 hours · 8 modules</p>
+              <div class="course-card-meta">
+                <span class="course-rating" aria-label="Rating: 4.7 out of 5">★ 4.7</span>
+                <span class="course-rating-count">(980)</span>
+                <span class="course-meta-dot" aria-hidden="true"></span>
+                <span>2,150 enrolled</span>
+              </div>
+            </div>
+          </article>
+ 
+          <!-- Course Card 3 -->
+          <article class="course-card" data-level="intermediate" data-category="ai" data-match="true">
+            <a href="/courses/ml-fundamentals" aria-label="ML Fundamentals - Intermediate course by Prof. Wei Chen">
+              <div class="course-card-thumb thumb-teal">
+                <span class="course-thumb-icon" aria-hidden="true">🧠</span>
+                <div class="course-card-thumb-overlay"></div>
+                <span class="course-card-thumb-badge">
+                  <span class="badge badge-teal">Top rated</span>
+                </span>
+              </div>
+            </a>
+            <div class="course-card-body">
+              <div class="course-card-category">AI / Machine Learning</div>
+              <h2 class="course-card-title">ML Fundamentals</h2>
+              <p class="course-card-instructor">Prof. Wei Chen · 32 hours · 12 modules</p>
+              <div class="course-card-meta">
+                <span class="course-rating" aria-label="Rating: 4.9 out of 5">★ 4.9</span>
+                <span class="course-rating-count">(2.1k)</span>
+                <span class="course-meta-dot" aria-hidden="true"></span>
+                <span>5,800 enrolled</span>
+              </div>
+            </div>
+          </article>
+ 
+          <!-- Course Card 4 -->
+          <article class="course-card" data-level="beginner" data-category="data" data-free="true">
+            <a href="/courses/sql-databases" aria-label="SQL and Databases - Beginner free course by Mia Torres">
+              <div class="course-card-thumb thumb-amber">
+                <span class="course-thumb-icon" aria-hidden="true">📊</span>
+                <div class="course-card-thumb-overlay"></div>
+                <span class="course-card-thumb-badge">
+                  <span class="badge badge-green">Free</span>
+                </span>
+              </div>
+            </a>
+            <div class="course-card-body">
+              <div class="course-card-category">Databases</div>
+              <h2 class="course-card-title">SQL & Relational Databases</h2>
+              <p class="course-card-instructor">Mia Torres · 12 hours · 6 modules</p>
+              <div class="course-card-meta">
+                <span class="course-rating" aria-label="Rating: 4.6 out of 5">★ 4.6</span>
+                <span class="course-rating-count">(760)</span>
+                <span class="course-meta-dot" aria-hidden="true"></span>
+                <span>4,400 enrolled</span>
+              </div>
+            </div>
+          </article>
+ 
+          <!-- Course Card 5 -->
+          <article class="course-card" data-level="advanced" data-category="sec">
+            <a href="/courses/web-security" aria-label="Web Security Fundamentals - Advanced course by Dr. Yousuf Al-Rashid">
+              <div class="course-card-thumb thumb-pink">
+                <span class="course-thumb-icon" aria-hidden="true">🔐</span>
+                <div class="course-card-thumb-overlay"></div>
+                <span class="course-card-thumb-badge">
+                  <span class="badge badge-red">Advanced</span>
+                </span>
+              </div>
+            </a>
+            <div class="course-card-body">
+              <div class="course-card-category">Cybersecurity</div>
+              <h2 class="course-card-title">Web Security Fundamentals</h2>
+              <p class="course-card-instructor">Dr. Yousuf Al-Rashid · 20 hours · 9 modules</p>
+              <div class="course-card-meta">
+                <span class="course-rating" aria-label="Rating: 4.8 out of 5">★ 4.8</span>
+                <span class="course-rating-count">(540)</span>
+                <span class="course-meta-dot" aria-hidden="true"></span>
+                <span>1,200 enrolled</span>
+              </div>
+            </div>
+          </article>
+ 
+          <!-- Course Card 6 -->
+          <article class="course-card" data-level="beginner" data-category="web" data-free="true">
+            <a href="/courses/html-css-basics" aria-label="HTML and CSS Basics - Beginner free course by Alex Rivera">
+              <div class="course-card-thumb thumb-green">
+                <span class="course-thumb-icon" aria-hidden="true">🌐</span>
+                <div class="course-card-thumb-overlay"></div>
+                <span class="course-card-thumb-badge">
+                  <span class="badge badge-green">Free</span>
+                </span>
+              </div>
+            </a>
+            <div class="course-card-body">
+              <div class="course-card-category">Web Development</div>
+              <h2 class="course-card-title">HTML & CSS Fundamentals</h2>
+              <p class="course-card-instructor">Alex Rivera · 10 hours · 5 modules</p>
+              <div class="course-card-meta">
+                <span class="course-rating" aria-label="Rating: 4.5 out of 5">★ 4.5</span>
+                <span class="course-rating-count">(1.9k)</span>
+                <span class="course-meta-dot" aria-hidden="true"></span>
+                <span>7,600 enrolled</span>
+              </div>
+            </div>
+          </article>
+ 
+        </div><!-- /#courses-grid -->
+      </section>
+ 
+      <!-- Pagination -->
+      <nav class="pagination" aria-label="Course pages" style="display:flex;justify-content:center;gap:8px;margin-top:36px;">
+        <button class="btn btn-ghost btn-sm" aria-label="Previous page" disabled>← Prev</button>
+        <button class="btn btn-primary btn-sm" aria-current="page" aria-label="Page 1, current">1</button>
+        <button class="btn btn-ghost btn-sm" aria-label="Page 2">2</button>
+        <button class="btn btn-ghost btn-sm" aria-label="Page 3">3</button>
+        <button class="btn btn-ghost btn-sm" aria-label="Next page">Next →</button>
+      </nav>
+ 
+    </main><!-- /#main-content -->
+ 
+  </div><!-- /.app-shell -->
+ 
+  <script>
+    // ── Filter logic ──
+    const activeFilters = { level: 'all', cat: null, price: null, match: null };
+ 
+    function setFilter(btn, type, val) {
+      // Toggle same button off
+      if (btn.classList.contains('active') && type !== 'level') {
+        btn.classList.remove('active');
+        btn.setAttribute('aria-pressed', 'false');
+        activeFilters[type] = null;
+      } else {
+        // Deactivate siblings in same group
+        if (type === 'level') {
+          btn.closest('[role="group"]').querySelectorAll('.filter-chip').forEach(c => {
+            c.classList.remove('active');
+            c.setAttribute('aria-pressed', 'false');
+          });
+        }
+        btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
+        activeFilters[type] = val;
+      }
+      applyFilters();
+    }
+ 
+    function applyFilters() {
+      const cards = document.querySelectorAll('#courses-grid .course-card');
+      let count = 0;
+ 
+      cards.forEach(card => {
+        let show = true;
+        if (activeFilters.level && activeFilters.level !== 'all') {
+          show = show && card.dataset.level === activeFilters.level;
+        }
+        if (activeFilters.cat)   show = show && card.dataset.category === activeFilters.cat;
+        if (activeFilters.price === 'free') show = show && card.dataset.free === 'true';
+        if (activeFilters.match === 'skill-match') show = show && card.dataset.match === 'true';
+        card.style.display = show ? '' : 'none';
+        if (show) count++;
+      });
+ 
+      document.getElementById('results-count').textContent = count + ' course' + (count !== 1 ? 's' : '');
+    }
+  </script>
+ 
+</body>
+</html>

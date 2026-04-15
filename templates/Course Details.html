@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ML Fundamentals — Learn the core concepts of machine learning with hands-on projects. Taught by Prof. Wei Chen." />
+  <title>ML Fundamentals — LearnPath</title>
+  <link rel="stylesheet" href="../static/css/style.css" />
+  <link rel="stylesheet" href="../static/css/courses.css" />
+</head>
+<body>
+ 
+  <div class="app-shell">
+ 
+    <!-- ── App Header ── -->
+    <header class="app-header" role="banner">
+      <a href="/dashboard" class="header-logo" aria-label="LearnPath dashboard">
+        <div class="header-logo-mark" aria-hidden="true">🎓</div>
+        LearnPath
+      </a>
+ 
+      <div class="header-search" role="search">
+        <span class="header-search-icon" aria-hidden="true">⌕</span>
+        <input type="search" placeholder="Search courses…" aria-label="Search courses" />
+      </div>
+ 
+      <div class="header-spacer"></div>
+ 
+      <div class="header-actions">
+        <button class="header-icon-btn" aria-label="Notifications">🔔</button>
+        <a href="/profile" class="header-avatar" aria-label="Your profile">JS</a>
+      </div>
+    </header>
+ 
+    <!-- ── Sidebar ── -->
+    <nav class="app-sidebar" aria-label="Main navigation">
+      <div class="sidebar-nav">
+        <span class="sidebar-section-label">Menu</span>
+        <a href="/dashboard"       class="nav-link"><span class="nav-link-icon" aria-hidden="true">⊞</span> Dashboard</a>
+        <a href="/courses"         class="nav-link active" aria-current="page"><span class="nav-link-icon" aria-hidden="true">📚</span> Browse Courses</a>
+        <a href="/recommendations" class="nav-link"><span class="nav-link-icon" aria-hidden="true">✦</span> For You</a>
+        <span class="sidebar-section-label">Learning</span>
+        <a href="/my-courses"      class="nav-link"><span class="nav-link-icon" aria-hidden="true">▶</span> My Courses</a>
+        <a href="/progress"        class="nav-link"><span class="nav-link-icon" aria-hidden="true">◎</span> Progress</a>
+        <a href="/certificates"    class="nav-link"><span class="nav-link-icon" aria-hidden="true">◈</span> Certificates</a>
+      </div>
+      <footer class="sidebar-footer">
+        <a href="/profile"     class="nav-link"><span class="nav-link-icon" aria-hidden="true">◉</span> Profile</a>
+        <a href="/settings"    class="nav-link"><span class="nav-link-icon" aria-hidden="true">⚙</span> Settings</a>
+        <a href="/auth/logout" class="nav-link"><span class="nav-link-icon" aria-hidden="true">→</span> Sign out</a>
+      </footer>
+    </nav>
+ 
+    <!-- ── Main Content ── -->
+    <main class="app-main fade-in" id="main-content">
+ 
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" style="margin-bottom:16px;">
+        <ol style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--clr-muted);list-style:none;">
+          <li><a href="/courses" style="color:var(--clr-muted);text-decoration:none;" aria-label="Back to Browse Courses">Browse Courses</a></li>
+          <li aria-hidden="true" style="opacity:0.4">/</li>
+          <li><a href="/courses?cat=ai" style="color:var(--clr-muted);text-decoration:none;">AI / ML</a></li>
+          <li aria-hidden="true" style="opacity:0.4">/</li>
+          <li aria-current="page" style="color:var(--clr-text-2);">ML Fundamentals</li>
+        </ol>
+      </nav>
+ 
+      <!-- Detail Layout -->
+      <div class="course-detail-layout">
+ 
+        <!-- ── Left: Course Info ── -->
+        <div class="course-detail-main">
+ 
+          <!-- Hero Banner -->
+          <section class="course-hero thumb-teal" aria-label="Course overview">
+            <span class="course-hero-icon" aria-hidden="true">🧠</span>
+            <div class="course-hero-content">
+              <div class="course-hero-category">AI / Machine Learning</div>
+              <h1 class="course-hero-title">ML Fundamentals</h1>
+              <div class="course-hero-meta">
+                <span aria-label="Rating 4.9 out of 5">★ 4.9</span>
+                <span aria-hidden="true">·</span>
+                <span>2,100 reviews</span>
+                <span aria-hidden="true">·</span>
+                <span>5,800 students enrolled</span>
+                <span aria-hidden="true">·</span>
+                <span>Updated April 2025</span>
+              </div>
+            </div>
+          </section>
+ 
+          <!-- Tabs -->
+          <nav class="tabs" aria-label="Course sections">
+            <a href="#overview"    class="tab-item active" aria-current="true">Overview</a>
+            <a href="#curriculum"  class="tab-item">Curriculum</a>
+            <a href="#instructor"  class="tab-item">Instructor</a>
+            <a href="#reviews"     class="tab-item">Reviews</a>
+          </nav>
+ 
+          <!-- Overview Section -->
+          <section id="overview" aria-label="Course overview">
+ 
+            <!-- Alert: skill gap -->
+            <div class="alert alert-warning" role="alert">
+              <span aria-hidden="true">⚠</span>
+              <div>
+                <strong>Skill gap detected.</strong> You're missing 2 prerequisite skills.
+                We recommend completing the <a href="/courses/linear-algebra">Linear Algebra Basics</a> course first.
+              </div>
+            </div>
+ 
+            <!-- Description -->
+            <div class="card" style="margin-bottom:18px;">
+              <h2 class="card-title" style="margin-bottom:12px;">About this course</h2>
+              <p style="font-size:14px;color:var(--clr-text-2);line-height:1.8;">
+                Master the foundations of machine learning — from supervised and unsupervised learning
+                to neural networks and model evaluation. This course combines theory with hands-on
+                Python projects using scikit-learn, pandas, and TensorFlow.
+              </p>
+              <p style="font-size:14px;color:var(--clr-text-2);line-height:1.8;margin-top:12px;">
+                By the end, you'll have built 4 real-world ML models and be equipped to tackle
+                intermediate deep learning and NLP courses.
+              </p>
+            </div>
+ 
+            <!-- Instructor -->
+            <section id="instructor" class="card" style="margin-bottom:18px;" aria-label="Instructor information">
+              <h2 class="card-title" style="margin-bottom:14px;">Instructor</h2>
+              <div class="instructor-row">
+                <div class="avatar avatar-lg" aria-hidden="true">WC</div>
+                <div class="instructor-info">
+                  <div class="instructor-name">Prof. Wei Chen</div>
+                  <div class="instructor-title">Associate Professor of AI · Stanford University</div>
+                  <div style="font-size:12px;color:var(--clr-muted);margin-top:4px;">
+                    ★ 4.9 instructor rating · 3 courses · 18,000 students
+                  </div>
+                </div>
+              </div>
+            </section>
+ 
+            <!-- Skill Requirements -->
+            <section class="card" style="margin-bottom:18px;" aria-label="Required prerequisite skills">
+              <h2 class="card-title" style="margin-bottom:4px;">Prerequisite skills</h2>
+              <p style="font-size:12px;color:var(--clr-muted);margin-bottom:14px;">
+                Your profile matches 2 of 4 requirements
+              </p>
+              <div class="skill-requirements">
+                <div class="skill-req-grid" role="list">
+                  <div class="skill-req-chip met"     role="listitem" aria-label="Python - you have this skill">✓ Python</div>
+                  <div class="skill-req-chip met"     role="listitem" aria-label="Statistics - you have this skill">✓ Statistics</div>
+                  <div class="skill-req-chip missing" role="listitem" aria-label="Linear Algebra - missing skill">✗ Linear Algebra</div>
+                  <div class="skill-req-chip missing" role="listitem" aria-label="Calculus - missing skill">✗ Calculus</div>
+                </div>
+              </div>
+            </section>
+ 
+            <!-- Course Details -->
+            <section class="card" aria-label="Course details">
+              <h2 class="card-title" style="margin-bottom:14px;">Course details</h2>
+              <dl style="display:flex;flex-direction:column;gap:0;">
+                <div class="info-row" style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--clr-border);font-size:13px;">
+                  <dt style="color:var(--clr-muted);">Duration</dt>
+                  <dd style="color:var(--clr-text);font-weight:500;">32 hours (self-paced)</dd>
+                </div>
+                <div class="info-row" style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--clr-border);font-size:13px;">
+                  <dt style="color:var(--clr-muted);">Modules</dt>
+                  <dd style="color:var(--clr-text);font-weight:500;">12 modules · 48 lessons</dd>
+                </div>
+                <div class="info-row" style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--clr-border);font-size:13px;">
+                  <dt style="color:var(--clr-muted);">Level</dt>
+                  <dd><span class="badge badge-amber">Intermediate</span></dd>
+                </div>
+                <div class="info-row" style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--clr-border);font-size:13px;">
+                  <dt style="color:var(--clr-muted);">Language</dt>
+                  <dd style="color:var(--clr-text);font-weight:500;">English (Arabic subtitles)</dd>
+                </div>
+                <div class="info-row" style="display:flex;justify-content:space-between;padding:9px 0;font-size:13px;">
+                  <dt style="color:var(--clr-muted);">Certificate</dt>
+                  <dd><span class="badge badge-green">✓ Included</span></dd>
+                </div>
+              </dl>
+            </section>
+ 
+          </section><!-- /#overview -->
+ 
+          <!-- Curriculum Section -->
+          <section id="curriculum" style="margin-top:24px;" aria-label="Course curriculum">
+            <div class="card">
+              <h2 class="card-title" style="margin-bottom:16px;">Curriculum</h2>
+              <nav class="curriculum-list" aria-label="Course modules">
+                <div class="module-item">
+                  <div class="module-number" aria-hidden="true">01</div>
+                  <div>
+                    <div class="module-title">Introduction to Machine Learning</div>
+                    <div style="font-size:11px;color:var(--clr-muted);">4 lessons</div>
+                  </div>
+                  <div class="module-duration">2h 15m</div>
+                </div>
+                <div class="module-item">
+                  <div class="module-number" aria-hidden="true">02</div>
+ 
+                  <div>
+                    <div class="module-title">Supervised Learning: Regression</div>
+                    <div style="font-size:11px;color:var(--clr-muted);">5 lessons</div>
+                  </div>
+                  <div class="module-duration">3h 00m</div>
+                </div>
+                <div class="module-item">
+                  <div class="module-number" aria-hidden="true">03</div>
+                  <div>
+                    <div class="module-title">Supervised Learning: Classification</div>
+                    <div style="font-size:11px;color:var(--clr-muted);">5 lessons</div>
+                  </div>
+                  <div class="module-duration">3h 30m</div>
+                </div>
+                <div class="module-item">
+                  <div class="module-number" aria-hidden="true">04</div>
+                  <div>
+                    <div class="module-title">Model Evaluation & Validation</div>
+                    <div style="font-size:11px;color:var(--clr-muted);">4 lessons</div>
+                  </div>
+                  <div class="module-duration">2h 45m</div>
+                </div>
+                <div class="module-item">
+                  <div class="module-number" aria-hidden="true">05</div>
+                  <div>
+                    <div class="module-title">Unsupervised Learning & Clustering</div>
+                    <div style="font-size:11px;color:var(--clr-muted);">4 lessons</div>
+                  </div>
+                  <div class="module-duration">3h 00m</div>
+                </div>
+                <div class="module-item" style="opacity:0.5;cursor:not-allowed;" aria-label="Module locked — enroll to access">
+                  <div class="module-number" aria-hidden="true">🔒</div>
+                  <div>
+                    <div class="module-title">Neural Networks & Deep Learning</div>
+                    <div style="font-size:11px;color:var(--clr-muted);">6 lessons — enroll to unlock</div>
+                  </div>
+                  <div class="module-duration">5h 00m</div>
+                </div>
+              </nav>
+            </div>
+          </section>
+ 
+        </div><!-- /.course-detail-main -->
+ 
+        <!-- ── Right: Enroll Sidebar ── -->
+        <aside aria-label="Enrollment options">
+          <div class="enroll-card" role="complementary">
+            <div class="enroll-card-price" aria-label="Price: Free">Free</div>
+            <div class="enroll-card-price-note">No credit card required</div>
+ 
+            <button
+              class="btn btn-success btn-block btn-lg"
+              onclick="handleEnroll()"
+              aria-label="Enroll in ML Fundamentals for free"
+            >
+              Enroll for free
+            </button>
+ 
+            <button
+              class="btn btn-ghost btn-block"
+              style="margin-top:10px;"
+              onclick="handleWishlist(this)"
+              aria-label="Add to wishlist"
+              aria-pressed="false"
+            >
+              ♡ Add to wishlist
+            </button>
+ 
+            <div class="enroll-card-features" role="list" aria-label="Course features">
+              <div class="enroll-feature" role="listitem">
+                <span class="enroll-feature-icon" aria-hidden="true">✓</span>
+                32 hours on-demand video
+              </div>
+              <div class="enroll-feature" role="listitem">
+                <span class="enroll-feature-icon" aria-hidden="true">✓</span>
+                12 downloadable resources
+              </div>
+              <div class="enroll-feature" role="listitem">
+                <span class="enroll-feature-icon" aria-hidden="true">✓</span>
+                4 hands-on projects
+              </div>
+              <div class="enroll-feature" role="listitem">
+                <span class="enroll-feature-icon" aria-hidden="true">✓</span>
+                Certificate of completion
+              </div>
+              <div class="enroll-feature" role="listitem">
+                <span class="enroll-feature-icon" aria-hidden="true">✓</span>
+                Full lifetime access
+              </div>
+            </div>
+ 
+            <div style="font-size:12px;color:var(--clr-muted);text-align:center;margin-top:8px;">
+              30-day money-back guarantee
+            </div>
+          </div>
+        </aside>
+ 
+      </div><!-- /.course-detail-layout -->
+ 
+    </main>
+ 
+  </div><!-- /.app-shell -->
+ 
+  <script>
+    function handleEnroll() {
+      // POST /api/enroll with course id
+      const btn = event.currentTarget;
+      btn.textContent = '✓ Enrolled!';
+      btn.disabled = true;
+      btn.style.background = 'var(--clr-accent)';
+      // window.location.href = '/my-courses';
+    }
+ 
+    function handleWishlist(btn) {
+      const inList = btn.getAttribute('aria-pressed') === 'true';
+      if (inList) {
+        btn.textContent = '♡ Add to wishlist';
+        btn.setAttribute('aria-pressed', 'false');
+      } else {
+        btn.textContent = '♥ In wishlist';
+        btn.setAttribute('aria-pressed', 'true');
+        btn.style.color = 'var(--clr-danger)';
+      }
+    }
+ 
+    // Simple tab switching
+    document.querySelectorAll('.tab-item').forEach(tab => {
+      tab.addEventListener('click', function(e) {
+        document.querySelectorAll('.tab-item').forEach(t => {
+          t.classList.remove('active');
+          t.removeAttribute('aria-current');
+        });
+        this.classList.add('active');
+        this.setAttribute('aria-current', 'true');
+      });
+    });
+  </script>
+ 
+</body>
+</html>
+ 
